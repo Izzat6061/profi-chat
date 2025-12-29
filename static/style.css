@@ -1,0 +1,376 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e5e7eb;
+}
+
+/* ===== COMMON ===== */
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+input {
+    border: none;
+    border-radius: 6px;
+    padding: 10px;
+    background: #334155;
+    color: white;
+}
+
+/* ===== CHAT ===== */
+.chat-wrapper {
+    max-width: 700px;
+    height: 90vh;
+    margin: 20px auto;
+    background: #020617;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+.chat-header {
+    padding: 12px 15px;
+    background: #020617;
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.admin-btn {
+    background: #f59e0b;
+    color: black;
+}
+
+.exit-btn {
+    background: #2563eb;
+    color: white;
+}
+
+/* MESSAGES */
+.chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.chat-message {
+    background: #1e293b;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    max-width: 90%;
+}
+
+/* INPUT */
+.chat-input {
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+    border-top: 1px solid #1e293b;
+}
+
+.chat-input input {
+    flex: 1;
+}
+
+.chat-input button {
+    background: #22c55e;
+    color: black;
+}
+
+/* ===== CONTAINER (LOGIN / ADMIN) ===== */
+.container {
+    max-width: 420px;
+    margin: 80px auto;
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+.error {
+    color: #f87171;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* ===== BACK BUTTON ===== */
+.back-btn {
+    background: #475569;
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.back-link {
+    display: block;
+    margin-top: 15px;
+    text-align: center;
+    color: #8ab4f8;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ===== LOGIN PAGE FIX ===== */
+
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+}
+
+.login-card {
+    width: 360px;
+    background: #1f2f3a;
+    border-radius: 16px;
+    padding: 30px 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+.login-card .title {
+    color: #ffffff;
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.login-card .subtitle {
+    color: #9fb3c8;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.login-card input {
+    background: #2a3b47;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.login-card input::placeholder {
+    color: #9fb3c8;
+}
+
+.login-card input:focus {
+    outline: 2px solid #4fa3ff;
+}
+
+.btn-primary {
+    margin-top: 10px;
+    padding: 12px;
+    background: #4fa3ff;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #2f8cff;
+}
+
+.error {
+    color: #ff6b6b;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    .chat-wrapper {
+        width: 100%;
+        border-radius: 0;
+    }
+
+    .chat-message {
+        font-size: 15px;
+    }
+
+    button {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    input {
+        font-size: 15px;
+        padding: 10px;
+    }
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.modal-content {
+    background: #1e2a38;
+    padding: 20px;
+    border-radius: 12px;
+    width: 280px;
+    text-align: center;
+}
+
+.modal-content button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* ===== MOBILE FIX ===== */
+@media (max-width: 768px) {
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    .chat-wrapper {
+        height: 100vh;
+        border-radius: 0;
+    }
+
+    .chat-header {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .chat-messages {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .chat-message {
+        max-width: 85%;
+        word-wrap: break-word;
+    }
+
+    .chat-input {
+        padding: 8px;
+    }
+
+    .chat-input input {
+        font-size: 16px; /* 🔥 важно для iOS */
+    }
+
+    .header-buttons button {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .modal-content {
+        width: 90%;
+    }
+}
+
+.chat-header {
+    pointer-events: auto;
+}
+
+.header-buttons {
+    pointer-events: auto;
+    z-index: 10;
+}
+
+.admin-btn,
+.exit-btn {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* === FIX HEADER CLICK === */
+.chat-header {
+    position: relative;
+    z-index: 1000;
+}
+
+.header-buttons {
+    position: relative;
+    z-index: 1001;
+}
+
+.chat-messages {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== FIX MODAL CLICK (CRITICAL) ===== */
+
+#clearModal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0,0,0,0.6);
+
+    z-index: 999999;      /* 🔥 выше ВСЕГО */
+    pointer-events: auto;
+}
+
+.modal-content {
+    position: relative;
+    z-index: 1000000;
+    pointer-events: auto;
+}
+
+/* ===== HARD FIX MODAL ===== */
+.chat-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+#clearModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: rgba(0,0,0,0.6);
+    pointer-events: auto;
+}
+
+#clearModal * {
+    pointer-events: auto;
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profi University — Общий чат</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="chat-wrapper">
+
+    <!-- HEADER -->
+    <div class="chat-header">
+        <span>Profi University — Общий чат</span>
+        <div class="header-buttons">
+            <button class="admin-btn" id="clearBtn">Очистить</button>
+            <a href="/admin"><button class="admin-btn">Админ</button></a>
+            <a href="/logout"><button class="exit-btn">Выйти</button></a>
+        </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="chat-messages" id="chatMessages">
+        {% for m in messages %}
+        <div class="chat-message" data-id="{{ m[0] }}">
+            <div class="message-header">
+                <span class="message-user">{{ m[1] }}</span>
+                <span class="message-time">{{ m[4][11:16] }}</span>
+            </div>
+
+            {% if m[3] %}
+            <div class="reply-preview">
+                ↪ Ответ на сообщение: <i>{{ m[3] }}</i>
+            </div>
+            {% endif %}
+
+            <div class="message-text">{{ m[2] }}</div>
+
+            <div style="margin-top:6px;">
+                <button type="button"
+                        onclick="setReply({{ m[0] }}, '{{ m[2]|e }}')">
+                    Ответить
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- REPLY PREVIEW -->
+    <div id="replyBox" style="display:none; padding:10px;">
+        Ответ на: <span id="replyText"></span>
+        <button type="button" onclick="clearReply()">✖</button>
+    </div>
+
+    <!-- INPUT -->
+    <form class="chat-input" id="chatForm">
+        <input type="hidden" id="reply_to">
+        <input type="text" id="messageInput" placeholder="Введите сообщение" required>
+        <button type="submit">Отправить</button>
+    </form>
+
+</div>
+
+<!-- ===== MODAL ===== -->
+<div id="clearModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <h3>Очистить чат</h3>
+
+        <button class="modal-btn" id="clearSelfBtn">Очистить у себя</button>
+        <button class="modal-btn danger" id="showPassBtn">Очистить у всех</button>
+
+        <div id="passwordBox" style="display:none; margin-top:10px;">
+            <input type="password" id="clearPassword" placeholder="Введите пароль">
+            <button class="modal-btn danger" id="confirmClearAll">Подтвердить</button>
+        </div>
+
+        <button class="modal-btn cancel" id="cancelClear">Отмена</button>
+    </div>
+</div>
+
+<script>
+/* ===== REPLY ===== */
+function setReply(id, text) {
+    document.getElementById("replyBox").style.display = "block";
+    document.getElementById("replyText").innerText = text;
+    document.getElementById("reply_to").value = id;
+}
+
+function clearReply() {
+    document.getElementById("replyBox").style.display = "none";
+    document.getElementById("replyText").innerText = "";
+    document.getElementById("reply_to").value = "";
+}
+
+/* ===== SEND MESSAGE (NO RELOAD) ===== */
+document.getElementById("chatForm").addEventListener("submit", e => {
+    e.preventDefault();
+
+    const text = document.getElementById("messageInput").value.trim();
+    const replyTo = document.getElementById("reply_to").value;
+
+    if (!text) return;
+
+    const data = new URLSearchParams();
+    data.append("message", text);
+    if (replyTo) data.append("reply_to", replyTo);
+
+    fetch("/chat", {
+        method: "POST",
+        body: data
+    });
+
+    document.getElementById("messageInput").value = "";
+    clearReply();
+});
+
+/* ===== MODAL ===== */
+const modal = document.getElementById("clearModal");
+
+document.getElementById("clearBtn").onclick = () => modal.style.display = "flex";
+document.getElementById("cancelClear").onclick = () => modal.style.display = "none";
+
+document.getElementById("clearSelfBtn").onclick = () => {
+    fetch("/clear_chat_self", { method: "POST" }).then(() => location.reload());
+};
+
+document.getElementById("showPassBtn").onclick = () => {
+    document.getElementById("passwordBox").style.display = "block";
+};
+
+document.getElementById("confirmClearAll").onclick = () => {
+    const password = document.getElementById("clearPassword").value;
+    fetch("/clear_chat_all", {
+        method: "POST",
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: "password=" + encodeURIComponent(password)
+    }).then(res => {
+        if (res.ok) location.reload();
+        else alert("Неверный пароль");
+    });
+};
+
+/* ===== SSE (NO DUPLICATES, WITH REPLY) ===== */
+const source = new EventSource("/stream");
+
+source.onmessage = event => {
+    const data = JSON.parse(event.data);
+    const box = document.getElementById("chatMessages");
+
+    if (document.querySelector(`[data-id="${data.id}"]`)) return;
+
+    const div = document.createElement("div");
+    div.className = "chat-message";
+    div.dataset.id = data.id;
+
+    div.innerHTML = `
+        <div class="message-header">
+            <span class="message-user">${data.anon}</span>
+            <span class="message-time">${data.time.substring(11,16)}</span>
+        </div>
+        ${data.reply ? `<div class="reply-preview">↪ Ответ на сообщение: <i>${data.reply}</i></div>` : ""}
+        <div class="message-text">${data.message}</div>
+        <div style="margin-top:6px;">
+            <button type="button" onclick="setReply(${data.id}, '${data.message.replace(/'/g,"\\'")}')">
+                Ответить
+            </button>
+        </div>
+    `;
+
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+};
+</script>
+
+</body>
+</html>

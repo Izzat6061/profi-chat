@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profi University</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="center">
+    <form class="card" method="POST">
+        <h1>Profi University</h1>
+        <p>Студенческий анонимный чат</p>
+
+        <input name="username" required placeholder="Имя пользователя">
+        <input name="faculty" required placeholder="Факультет">
+        <input name="code" type="password" required placeholder="Код доступа">
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <button type="submit">Войти</button>
+    </form>
+</div>
+
+</body>
+</html>
+

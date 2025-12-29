@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profi University — Вход</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <h1 class="title">Profi University</h1>
+        <p class="subtitle">Студенческий анонимный чат</p>
+
+        <form method="post">
+            <input type="text" name="name" placeholder="Имя" required>
+            <input type="text" name="faculty" placeholder="Факультет" required>
+            <input type="text" name="code" placeholder="Код доступа" required>
+
+            <button type="submit" class="btn-primary">Войти</button>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
+

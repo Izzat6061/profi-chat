@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ панель</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Админ панель — история переписки</h2>
+
+    {% if messages %}
+        {% for m in messages %}
+            <div class="chat-message">
+                <b>{{ m[0] }}</b> — {{ m[2] }}<br>
+                {{ m[1] }}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="opacity:0.6;">Сообщений пока нет</p>
+    {% endif %}
+
+    <div style="margin-top:20px;">
+        <a href="/chat">
+            <button class="exit-btn">Назад в чат</button>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
